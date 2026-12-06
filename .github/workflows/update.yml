@@ -25,6 +25,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           release="$RUNNER_TEMP/release"
+          if ! gh release view --repo pulkitxm/kimoyo --json assets --jq '.assets[].name' | grep -qx 'kimoyo.json'; then
+            echo "::notice::the latest Kimoyo release has no kimoyo.json yet"
+            exit 0
+          fi
           gh release download --repo pulkitxm/kimoyo --dir "$release" --pattern kimoyo.json --pattern SHA256SUMS
           (cd "$release" && grep ' kimoyo.json$' SHA256SUMS | sha256sum --check --quiet)
           jq -e '.version and .architecture."64bit".hash' "$release/kimoyo.json" >/dev/null
