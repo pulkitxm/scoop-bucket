@@ -1,16 +1,16 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Hundreds of file, image, PDF, audio, data and developer tools in one small binary, with a built-in MCP server for AI agents",
   "homepage": "https://kimoyo.pulkit.page",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/pulkitxm/kimoyo/releases/download/v0.4.0/kimoyo-windows-x86_64.zip",
-      "hash": "4979630e2958b4bd8fb91a3c04a149b31512fd5484d5de58620dc5f2f313297f"
+      "url": "https://github.com/getEdith/kimoyo/releases/download/v0.5.0/kimoyo-windows-x86_64.zip",
+      "hash": "d9333481978a6ce6e2251a9fb939351750e8bb10cca3310360257b3203e410d8"
     },
     "arm64": {
-      "url": "https://github.com/pulkitxm/kimoyo/releases/download/v0.4.0/kimoyo-windows-x86_64.zip",
-      "hash": "4979630e2958b4bd8fb91a3c04a149b31512fd5484d5de58620dc5f2f313297f"
+      "url": "https://github.com/getEdith/kimoyo/releases/download/v0.5.0/kimoyo-windows-x86_64.zip",
+      "hash": "d9333481978a6ce6e2251a9fb939351750e8bb10cca3310360257b3203e410d8"
     }
   },
   "bin": "kimoyo.exe",
@@ -18,14 +18,14 @@
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://github.com/pulkitxm/kimoyo/releases/download/v$version/kimoyo-windows-x86_64.zip"
+        "url": "https://github.com/getEdith/kimoyo/releases/download/v$version/kimoyo-windows-x86_64.zip"
       },
       "arm64": {
-        "url": "https://github.com/pulkitxm/kimoyo/releases/download/v$version/kimoyo-windows-x86_64.zip"
+        "url": "https://github.com/getEdith/kimoyo/releases/download/v$version/kimoyo-windows-x86_64.zip"
       }
     },
     "hash": {
-      "url": "https://github.com/pulkitxm/kimoyo/releases/download/v$version/SHA256SUMS",
+      "url": "https://github.com/getEdith/kimoyo/releases/download/v$version/SHA256SUMS",
       "regex": "$sha256\\s+kimoyo-windows-x86_64\\.zip"
     }
   }
