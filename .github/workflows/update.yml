@@ -49,3 +49,42 @@ jobs:
           git config user.email 65671483+pulkitxm@users.noreply.github.com
           "$RUNNER_TEMP/pukbot" commit create --repo "$GITHUB_REPOSITORY" --branch main \
             --message "kimoyo: update to $(jq -r .version bucket/kimoyo.json)" --json
+
+  quinjet:
+    name: Quinjet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Take the version and checksum from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release="$RUNNER_TEMP/quinjet"
+          tag="$(gh release view --repo pulkitxm/quinjet --json tagName --jq .tagName)"
+          version="${tag#v}"
+          gh release download "$tag" --repo pulkitxm/quinjet --dir "$release" --pattern SHA256SUMS
+          hash="$(awk '$2 == "quinjet-windows-x86_64.zip" || $2 == "*quinjet-windows-x86_64.zip" { print $1 }' "$release/SHA256SUMS")"
+          [[ $hash =~ ^[0-9a-f]{64}$ ]]
+          url="https://github.com/pulkitxm/quinjet/releases/download/v$version/quinjet-windows-x86_64.zip"
+          jq --arg version "$version" --arg url "$url" --arg hash "$hash" \
+            '.version = $version | .architecture."64bit".url = $url | .architecture."64bit".hash = $hash' \
+            bucket/quinjet.json >"$release/quinjet.json"
+          mv "$release/quinjet.json" bucket/quinjet.json
+      - name: Commit a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add bucket/quinjet.json
+          if git diff --cached --quiet; then
+            echo "quinjet is current"
+            exit 0
+          fi
+          curl -fsSL -o "$RUNNER_TEMP/pukbot" https://github.com/pulkitxm/pukbot/releases/download/v0.3.37/pukbot-linux-x86_64
+          echo "a16ec77ffd424cd2a3f81c72c5546dca410d84d52e4f7fad67edcf7ffa2983af  $RUNNER_TEMP/pukbot" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/pukbot"
+          git config user.name Pulkit
+          git config user.email 65671483+pulkitxm@users.noreply.github.com
+          "$RUNNER_TEMP/pukbot" commit create --repo "$GITHUB_REPOSITORY" --branch main \
+            --message "quinjet: update to $(jq -r .version bucket/quinjet.json)" --json
