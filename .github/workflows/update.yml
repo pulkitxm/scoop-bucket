@@ -2,7 +2,7 @@ name: Update manifests
 
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -52,6 +52,8 @@ jobs:
 
   quinjet:
     name: Quinjet
+    needs: kimoyo
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
