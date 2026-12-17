@@ -1,13 +1,13 @@
 {
-  "version": "0.0.101",
+  "version": "0.0.103",
   "description": "A fast, live, keyboard-first Git source-control interface for the terminal",
   "homepage": "https://quinjet.pulkit.page",
   "license": "MIT",
   "depends": "git",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/pulkitxm/quinjet/releases/download/v0.0.101/quinjet-windows-x86_64.zip",
-      "hash": "ed3ffdf531bade96a1285e7821d387f396ba5056460d832723cc34de3ccebad2"
+      "url": "https://github.com/pulkitxm/quinjet/releases/download/v0.0.103/quinjet-windows-x86_64.zip",
+      "hash": "f4ed0e909cbfdcedf33e7263730990fb9d262dddfba5f572e813fe79919cf521"
     }
   },
   "bin": [
