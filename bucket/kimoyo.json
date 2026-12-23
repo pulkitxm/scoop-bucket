@@ -1,16 +1,16 @@
 {
-  "version": "0.7.41",
+  "version": "0.7.42",
   "description": "Hundreds of file, image, PDF, audio, data and developer tools in one small binary, with a built-in MCP server for AI agents",
   "homepage": "https://kimoyo.pulkit.page",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/getEdith/kimoyo/releases/download/v0.7.41/kimoyo-windows-x86_64.zip",
-      "hash": "af80901590df748477df883cba7876e98ebc3033b450f20960499312f5a99365"
+      "url": "https://github.com/getEdith/kimoyo/releases/download/v0.7.42/kimoyo-windows-x86_64.zip",
+      "hash": "95b47617c2fe08e7826599f4df394d26320048fd6d6a572e060073f461526bb1"
     },
     "arm64": {
-      "url": "https://github.com/getEdith/kimoyo/releases/download/v0.7.41/kimoyo-windows-x86_64.zip",
-      "hash": "af80901590df748477df883cba7876e98ebc3033b450f20960499312f5a99365"
+      "url": "https://github.com/getEdith/kimoyo/releases/download/v0.7.42/kimoyo-windows-x86_64.zip",
+      "hash": "95b47617c2fe08e7826599f4df394d26320048fd6d6a572e060073f461526bb1"
     }
   },
   "bin": "kimoyo.exe",
