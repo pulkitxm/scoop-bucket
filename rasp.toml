@@ -1,0 +1,35 @@
+preset = "strict"
+
+[rules]
+no-em-dash = "error"
+no-comments = "error"
+no-smart-quotes = "error"
+todo-comments = "error"
+max-lines = { level = "error", max = 1000 }
+
+[lint]
+strict = true
+
+[fmt]
+strict = true
+
+[fmt.shell]
+indent = 2
+
+[[schema.mappings]]
+files = ["bucket/*.json"]
+schema = "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json"
+
+[tasks.format]
+description = "Everything but the manifests, which keep the form their releases have"
+run = "rasp fmt --check scripts .github README.md rasp.toml"
+
+[tasks.lint-all]
+description = "Workflows and scripts, warnings fail too"
+step = "lint"
+args = ["--deny-warnings"]
+
+[pipelines.ci]
+description = "Every check of this repository"
+tasks = ["check", "format", "lint-all", "schema"]
+fail_fast = false
