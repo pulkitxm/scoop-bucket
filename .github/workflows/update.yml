@@ -28,7 +28,7 @@ jobs:
         run: scripts/update.sh
       - name: Check the new manifests
         if: steps.update.outputs.changed != ''
-        uses: pulkitxm/rasp@3a0216cbae9bae17e930371e2d5b26fbc962d58d
+        uses: pulkitxm/rasp@1d51d125d56933f82840f873e0be61f262527a4b
       - name: Commit each new version
         if: steps.update.outputs.changed != ''
         env:
