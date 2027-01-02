@@ -22,4 +22,4 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-      - uses: pulkitxm/rasp@3a0216cbae9bae17e930371e2d5b26fbc962d58d
+      - uses: pulkitxm/rasp@1d51d125d56933f82840f873e0be61f262527a4b
